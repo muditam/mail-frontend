@@ -14,9 +14,7 @@ it('opens BCC from fetched draft details and preserves all fields on resave and 
  const send=vi.spyOn(api,'send').mockResolvedValue({submissionId:'S1',status:'queued'})
  const done=vi.fn(),client=new QueryClient()
  render(<QueryClientProvider client={client}><Composer initial={draftSeedFromMessage(JSON.parse(JSON.stringify(message)))} onClose={()=>{}} onDone={done}/></QueryClientProvider>)
- expect(screen.getByLabelText('Bcc')).toHaveProperty('value','hidden1@example.test, hidden2@example.test')
- expect(screen.getByLabelText('To')).toHaveProperty('value','to@example.test')
- expect(screen.getByLabelText('Cc')).toHaveProperty('value','cc@example.test')
+ for(const name of ['Remove Bcc recipient hidden1@example.test','Remove Bcc recipient hidden2@example.test','Remove To recipient to@example.test','Remove Cc recipient cc@example.test']) expect(screen.getByRole('button',{name})).toBeTruthy()
  const payload={draftId:'D1',to:['to@example.test'],cc:['cc@example.test'],bcc:['hidden1@example.test','hidden2@example.test'],subject:'Saved subject',bodyText:'Saved body',attachmentIds:['upload']}
  fireEvent.click(screen.getByRole('button',{name:'Save draft'}))
  await screen.findByText('Draft saved to Drafts.')
