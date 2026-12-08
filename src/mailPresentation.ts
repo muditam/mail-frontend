@@ -12,3 +12,9 @@ export function orderMailboxes(boxes: Mailbox[]): Mailbox[] {
  const rank = (box: Mailbox) => {const index=roles.indexOf(box.role || '');return index < 0 ? roles.length : index}
  return [...boxes].sort((a,b)=>rank(a)-rank(b)||a.name.localeCompare(b.name,'en')||a.id.localeCompare(b.id,'en'))
 }
+
+/** Avatar letters for a person. The email domain is never part of them. */
+export function initials(name: string): string {
+ const person = name.trim().split('@')[0]
+ return person.split(/[\s._+-]+/).map(part=>part.match(/\p{L}/u)?.[0]).filter(Boolean).slice(0,2).join('').toUpperCase() || person.slice(0,1).toUpperCase()
+}

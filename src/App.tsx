@@ -6,7 +6,7 @@ import {DeliveryRetryNotice} from './DeliveryRetryNotice'
 import {DeliveryReportCard} from './DeliveryReportCard'
 import {TooltipButton} from './TooltipButton'
 import {useToast} from './useToast'
-import {formatFileSize, orderMailboxes} from './mailPresentation'
+import {formatFileSize, initials, orderMailboxes} from './mailPresentation'
 import { StarButton } from './StarButton'
 import { withStar, updateStarPages } from './starState'
 import { MailSearch } from './MailSearch'
@@ -35,7 +35,6 @@ const displayFolder = (box: Mailbox) => ({ inbox:'Inbox', sent:'Sent', drafts:'D
 const formatDate = (date: string) => { const d = new Date(date), today = new Date(); return d.toDateString() === today.toDateString() ? d.toLocaleTimeString([], { hour:'numeric',minute:'2-digit' }) : d.toLocaleDateString([], { month:'short', day:'numeric' }) }
 const fullDate = (date: string) => new Date(date).toLocaleString([], { dateStyle:'medium', timeStyle:'short' })
 const errorText = (error: unknown) => error instanceof ApiError ? error.message : 'Something went wrong. Please try again.'
-const initials = (name: string) => name.split(/\s|@/).filter(Boolean).slice(0,2).map(x=>x[0].toUpperCase()).join('')
 
 function App() {
   const queryClient = useQueryClient()
