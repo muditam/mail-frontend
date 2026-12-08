@@ -63,6 +63,21 @@
 
 .delivery-retry-notice { padding: 14px 16px; margin: 16px 0; border: 1px solid #d6b570; border-radius: 10px; background: #fff9ed; color: #694b18; line-height: 1.5; overflow-wrap: anywhere; }
 
+.delivery-report{margin:16px 0;padding:16px 18px;border:1px solid #e3b4b4;border-left:4px solid #c2412d;border-radius:10px;background:#fff6f5;color:#172b4d;line-height:1.5;overflow-wrap:anywhere}
+.delivery-report.delayed{border-color:#d6b570;border-left-color:#b7791f;background:#fff9ed}
+.delivery-report h2{margin:0 0 4px;font-size:16px;color:#9f2a1a}.delivery-report.delayed h2{color:#694b18}
+.delivery-report-summary{margin:0 0 12px;font-size:14px;color:#44546f}
+.delivery-report ul{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.delivery-report li{padding:12px 14px;border-radius:8px;background:#fff;border:1px solid #ecdcdc}
+.delivery-report-recipient{display:flex;flex-wrap:wrap;align-items:center;gap:8px}.delivery-report-recipient strong{font-size:15px}
+.delivery-report-badge{font-size:11px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;padding:2px 8px;border-radius:999px;background:#fde2df;color:#9f2a1a}.delivery-report-badge.delayed{background:#fbecc8;color:#694b18}
+.delivery-report-reason{margin:6px 0 0;font-size:14px}
+.delivery-report-hint{margin:4px 0 0;font-size:13px;color:#5e6c84}
+.delivery-report details{margin-top:8px;font-size:12px;color:#5e6c84}.delivery-report summary{cursor:pointer}
+.delivery-report dl{display:grid;grid-template-columns:max-content 1fr;gap:4px 12px;margin:8px 0 0}.delivery-report dt{font-weight:600}.delivery-report dd{margin:0;min-width:0}
+.delivery-report code{font-size:12px;white-space:pre-wrap;word-break:break-word}
+@media (max-width:600px){.delivery-report dl{grid-template-columns:1fr}.delivery-report dd{margin-bottom:6px}}
+
 .password-setup-page{min-height:100dvh;display:grid;place-items:center;padding:24px;background:#f5f7fc}.password-setup-card{width:min(100%,520px)}.password-setup-card h1{font-size:26px}.password-setup-card input{width:100%}.password-setup-card p{font-size:13px;line-height:1.6;overflow-wrap:anywhere}.password-setup-card .notice{margin-top:18px}.setup-logout{display:block;margin:16px auto 0;color:#355d9a;background:transparent;border:0;padding:10px;cursor:pointer}
 
 /* Message content is scoped; sender-supplied styles never reach the app. */
