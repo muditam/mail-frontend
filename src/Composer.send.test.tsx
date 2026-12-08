@@ -23,7 +23,7 @@ for(const [code,message] of [
  await waitFor(()=>expect(screen.getByRole('status').textContent).toContain(code==='SEND_STATUS_UNKNOWN'?'Check Sent and Drafts':message))
  expect(done).not.toHaveBeenCalled();expect(close).not.toHaveBeenCalled();expect(screen.queryByText('Message sent.')).toBeNull()
  expect((screen.getByLabelText('Message body') as HTMLTextAreaElement).value).toBe('Keep this body')
- expect((screen.getByLabelText('Bcc') as HTMLInputElement).value).toBe('hidden@example.test')
+ expect(screen.getByRole('button',{name:'Remove Bcc recipient hidden@example.test'})).toBeTruthy()
  expect(screen.getByText('notes.txt')).toBeTruthy()
  if(code==='SEND_REJECTED'){fireEvent.click(screen.getByRole('button',{name:'Send'}));await waitFor(()=>expect(send).toHaveBeenCalledTimes(2));expect(send.mock.calls[1][0].draftId).toBe('D2')}
 })
