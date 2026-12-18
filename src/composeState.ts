@@ -30,3 +30,14 @@ export function createAttachmentQueue(limit = 10) {
 }
 
 export type UploadProgress = Record<number, { name: string; percent: number }>
+
+/** Continue outgoing mail with its original To recipients, wherever the message is viewed. */
+export function replyRecipients(message: Message, currentEmail: string): string {
+  const own = currentEmail.trim().toLowerCase()
+  const fromSelf = message.from.some(address => address.email.trim().toLowerCase() === own)
+  const candidates = fromSelf ? message.to : message.from.slice(0, 1)
+  const unique = [...new Map(candidates.map(address => [address.email.trim().toLowerCase(), address.email.trim()])).values()]
+  const others = unique.filter(email => email.toLowerCase() !== own)
+  // Preserve an intentional self-addressed message when it has no other To recipients.
+  return (fromSelf && others.length ? others : unique).join(', ')
+}
